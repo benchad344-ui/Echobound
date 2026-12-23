@@ -13,3 +13,19 @@ ROM'larını açılış menülü tek bir GBA ROM'unda (24 MB) birleştirir.
 `minish_reloc.bin`, Minish Cap'teki pointer adreslerinin listesidir (zeldaret/tmc
 derlemesi iki farklı adrese bağlanarak çıkarıldı). `payload.bin` menü ve kayıt kodudur;
 kaynağı `src/` içinde, yeniden derlemek için `src/yap.sh`.
+
+## Pofi modu
+
+    python3 birlestir.py --pofi alttp.zip minish.zip Zelda_Pofi.gba
+
+Minish Cap'te Link yerine özgün karakter Pofi ile oynanır (ALttP değişmez):
+
+| Tuş | İşlev |
+|---|---|
+| L | zıpla; havada tekrar bas: süzül (en çok 4 kez) |
+| SELECT (basılı tut) | öndeki düşmanları içine çek, yut, gücünü al |
+| SELECT (kısa bas) | gücü kullan |
+| L+SELECT | Ezlo ipucu |
+
+Güçler: kırmızı = ateş, yeşil = kılıç ışını, sarı = bomba, mavi = 3 atışlık ışın.
+Kaynak `pofi/` içinde; `TMC=<derlenmiş zeldaret/tmc> sh pofi/yap.sh` ile yeniden derlenir.
