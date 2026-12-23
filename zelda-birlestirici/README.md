@@ -27,5 +27,5 @@ Minish Cap'te Link yerine özgün karakter Pofi ile oynanır (ALttP değişmez):
 | SELECT (kısa bas) | gücü kullan |
 | L+SELECT | Ezlo ipucu |
 
-Güçler: kırmızı = ateş, yeşil = kılıç ışını, sarı = bomba, mavi = 3 atışlık ışın.
+Güçler: kırmızı = alev topu, yeşil = kılıç ışını, sarı = bomba, mavi = 3 atışlık ışın.
 Kaynak `pofi/` içinde; `TMC=<derlenmiş zeldaret/tmc> sh pofi/yap.sh` ile yeniden derlenir.

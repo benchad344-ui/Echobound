@@ -32,7 +32,7 @@ def frame(dir="down",pose="walk0"):
     d.polygon([(15-w//2,8+y0),(16+w//2,8+y0),(23+w,18+y0),(8-w,18+y0)],fill=MD)
     d.ellipse((8-w,12+y0,23+w,27+y0),fill=MD); d.chord((8-w,12+y0,23+w,27+y0),20,160,fill=DK)
     d.ellipse((10-w,10+y0,19,20+y0),fill=LT if dir!="up" else MD)
-    if puff: d.ellipse((8-w,13+y0,14,20+y0),fill=HI)
+    if puff and dir!="up": d.ellipse((8-w,13+y0,14,20+y0),fill=HI)
     if dir=="up": d.arc((12,17+y0,21,25+y0),0,300,fill=HI,width=1)
     # tepe kıvrımı
     d.line((15,8+y0,14,5+y0),fill=LT,width=2); im.putpixel((12,5+y0),LT); im.putpixel((12,6+y0),LT)

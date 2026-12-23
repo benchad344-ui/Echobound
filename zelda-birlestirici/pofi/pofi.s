@@ -8,7 +8,16 @@
 draw_hook:
     ldr r3, =gPlayerEntity
     cmp r0, r3
+    beq 2f
+    ldrb r3, [r0, #9]
+    cmp r3, #0x15                                @ PLAYER_ITEM_FIRE_ROD_PROJECTILE
     bne 1f
+    push {r0, lr}
+    bl pofi_fire
+    pop {r0, r3}
+    mov lr, r3
+    b 1f
+2:
     push {lr}
     bl pofi_draw
     pop {r3}

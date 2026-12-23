@@ -18,6 +18,7 @@
 #include "asm.h"
 #include "physics.h"
 #include "effects.h"
+#include "object.h"
 #include "pauseMenu.h"
 
 extern const u32 pofi_img[][128];
@@ -28,7 +29,7 @@ extern void ForceSetPlayerState(u32);
 extern void SetPlayerEventPriority(void);
 
 enum { PWR_NONE, PWR_FIRE, PWR_SWORD, PWR_BOMB, PWR_STAR };
-enum { MAX_FLAPS = 4, MAX_HEIGHT = 40, HOLD = 9, REACH = 72, EAT = 20 };
+enum { MAX_FLAPS = 4, MAX_HEIGHT = 40, HOLD = 9, REACH = 72, EAT = 20, FIRE_MARK = 0x5F };
 
 typedef struct {
     Entity ghost;              /* çizim listesine verilen kopya */
@@ -102,10 +103,18 @@ static void use_power(void) {
         P.cooldown = 70;
         SoundReq(SFX_PLACE_OBJ);
     } else if (P.power == PWR_FIRE) {
-        e = CreatePlayerItem(PLAYER_ITEM_FIRE_ROD_PROJECTILE, 0, 0, 0);
+        Entity* flame;
+        /* oyundaki "ateş çubuğu" mermisi aslında bir ışın: görünmez taşıyıcı yapılır, üstüne alev biner */
+        e = CreatePlayerItem(PLAYER_ITEM_FIRE_ROD_PROJECTILE, 0, 0, FIRE_MARK);
         if (e == NULL) return;
+        CopyPosition(&pl, e);
         e->parent = &pl;
         e->animationState = pl.animationState & 6;
+        flame = CreateObject(FLAME, 3, 60);
+        if (flame != NULL) {
+            flame->parent = e;
+            CopyPosition(e, flame);
+        }
         P.cooldown = 30;
     } else {
         e = CreatePlayerItem(PLAYER_ITEM_SWORD_BEAM1, 0, 0, 0);
@@ -191,6 +200,12 @@ void pofi_action(PlayerEntity* this) {
 
     table[pl.action](this);
     if (P.inhaling) pl.animationState = P.facing;
+}
+
+/* Pofi'nin ateşi: ışın görüntüsünü gizle (hasar taşıyıcıdan gelir) */
+void pofi_fire(Entity* e) {
+    if (e->kind == PLAYER_ITEM && *((u8*)e + 0x68) == FIRE_MARK)
+        e->spriteSettings.draw = 0;
 }
 
 /* Boş bir VRAM yuvasını tutar (0: yer yok) */
